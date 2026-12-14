@@ -11,14 +11,44 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
-def serverJar = file('../AstaPS/grasscutter-7.2.0.jar')
-if (!serverJar.exists()) {
-    throw new GradleException("Missing server jar: ${serverJar}. Put grasscutter-7.2.0.jar in the AstaPS server folder.")
+// Prefer an explicit path: -PgrasscutterJar=... or grasscutterJar in gradle.properties.
+def configuredJar = findProperty('grasscutterJar')?.trim()
+def serverJar = configuredJar ? file(configuredJar) : null
+
+if (serverJar == null) {
+    // Default: search only inside this plugin project.
+    def candidates = fileTree(projectDir) {
+        include '**/grasscutter*.jar'
+        exclude 'build/**', '.gradle/**', '.idea/**', '.git/**'
+    }.files.sort { it.absolutePath }
+
+    if (candidates.size() > 1) {
+        logger.warn("Found multiple grasscutter jars; using ${candidates.first()}. Set -PgrasscutterJar to choose.")
+    }
+    serverJar = candidates.find { it.isFile() }
 }
 
 dependencies {
     // Compile against the server that runs the plugin; never bundle its classes.
-    compileOnly files(serverJar)
+    compileOnly files(serverJar == null ? [] : [serverJar])
+}
+
+tasks.named('compileJava') {
+    doFirst {
+        if (serverJar == null) {
+            throw new GradleException("""
+Grasscutter server jar not found.
+Configure it explicitly, for example:
+  gradlew.bat jar -PgrasscutterJar=..\\path\\to\\grasscutter-7.2.0.jar
+
+Or put grasscutter-7.2.0.jar under this project, for example:
+  ${projectDir}\\lib\\grasscutter.jar
+""")
+        }
+        if (!serverJar.isFile()) {
+            throw new GradleException("Configured grasscutterJar does not exist: ${serverJar}")
+        }
+    }
 }
 
 tasks.named('jar', Jar) {
