@@ -26,7 +26,7 @@ import emu.grasscutter.game.player.Player;
 import emu.grasscutter.server.http.Router;
 import emu.grasscutter.utils.Crypto;
 import emu.grasscutter.utils.Utils;
-import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -39,8 +39,8 @@ import java.util.Map;
 public final class OpenCommandHandler implements Router {
 
     @Override
-    public void applyRoutes(Javalin javalin) {
-        javalin.post("/opencommand/api", OpenCommandHandler::handle);
+    public void applyRoutes(RoutesConfig routes) {
+        routes.post("/opencommand/api", OpenCommandHandler::handle);
     }
 
     private static final Map<String, Integer> codes = new HashMap<>();
@@ -58,6 +58,10 @@ public final class OpenCommandHandler implements Router {
             data.removeExpiredClients();
 
             var req = context.bodyAsClass(JsonRequest.class);
+            if (req == null || req.action == null) {
+                context.json(new JsonResponse(400, "Invalid request"));
+                return;
+            }
             if (req.action.equals("sendCode")) {
                 int playerId = (int)Double.parseDouble(req.data.toString());
                 var player = plugin.getServer().getPlayerByUid(playerId);
@@ -112,16 +116,17 @@ public final class OpenCommandHandler implements Router {
                 } else if (req.action.equals("command")) {
                     //noinspection SynchronizationOnLocalVariableOrMethodParameter
                     synchronized (plugin) {
+                        var resultCollector = new StringBuilder();
                         try {
                             plugin.getLogger().info(String.format("IP: %s run command in console > %s", context.ip(), req.data));
-                            var resultCollector = new StringBuilder();
                             EventListeners.setConsoleMessageHandler(resultCollector);
                             tryInvokeCommand(null, null, req.data.toString());
                             context.json(new JsonResponse(resultCollector.toString()));
                         } catch (Exception e) {
                             plugin.getLogger().warn("Run command failed.", e);
-                            EventListeners.setConsoleMessageHandler(null);
                             context.json(new JsonResponse(500, "error", e.getLocalizedMessage()));
+                        } finally {
+                            EventListeners.setConsoleMessageHandler(null);
                         }
                     }
                     return;

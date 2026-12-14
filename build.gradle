@@ -6,19 +6,22 @@ plugins {
 group 'com.github.jie65535.opencommand'
 version '1.7.0'
 
-sourceCompatibility = 17
-targetCompatibility = 17
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
 
-repositories {
-    mavenCentral()
+def serverJar = file('../AstaPS/grasscutter-7.2.0.jar')
+if (!serverJar.exists()) {
+    throw new GradleException("Missing server jar: ${serverJar}. Put grasscutter-7.2.0.jar in the AstaPS server folder.")
 }
 
 dependencies {
-    implementation fileTree(dir: 'lib', include: ['*.jar'])
+    // Compile against the server that runs the plugin; never bundle its classes.
+    compileOnly files(serverJar)
 }
 
-jar {
-    jar.baseName = 'opencommand'
-
-    destinationDir = file(".")
+tasks.named('jar', Jar) {
+    archiveBaseName = 'opencommand'
+    destinationDirectory = layout.projectDirectory
 }

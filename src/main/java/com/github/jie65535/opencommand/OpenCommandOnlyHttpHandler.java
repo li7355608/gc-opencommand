@@ -30,7 +30,7 @@ import com.github.jie65535.opencommand.socket.packet.player.PlayerEnum;
 import emu.grasscutter.server.http.Router;
 import emu.grasscutter.utils.Crypto;
 import emu.grasscutter.utils.Utils;
-import io.javalin.Javalin;
+import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -42,8 +42,8 @@ import java.util.Map;
 public final class OpenCommandOnlyHttpHandler implements Router {
 
     @Override
-    public void applyRoutes(Javalin javalin) {
-        javalin.post("/opencommand/api", OpenCommandOnlyHttpHandler::handle);
+    public void applyRoutes(RoutesConfig routes) {
+        routes.post("/opencommand/api", OpenCommandOnlyHttpHandler::handle);
     }
 
     private static final Map<String, Integer> codes = new HashMap<>();
