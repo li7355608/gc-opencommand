@@ -13,14 +13,14 @@ Since `1.7.0`, multiple commands can be separated by `|` or newline, for example
 Invoking `ping` the response data will contain the plugin version.
 
 ## Applications using this plug-in
-- [GrasscutterTools](https://github.com/jie65535/GrasscutterCommandGenerator) —— Windows Client Tools
-- [JGrasscutterCommand](https://github.com/jie65535/JGrasscutterCommand) —— [Mirai](https://github.com/mamoe/mirai) Plugin, run commands in QQ
-- [Yunzai-GrasscutterCommand](https://github.com/Zyy-boop/Yunzai-GrasscutterCommand) —— Yunzai-bot plugin, execute commands in QQ
+- GrasscutterTools —— Windows Client Tools
+- JGrasscutterCommand —— Mirai Plugin, run commands in QQ
+- Yunzai-GrasscutterCommand —— Yunzai-bot plugin, execute commands in QQ
 - More...
 
 ## Server installation
 
-1. Download the `jar` in [Release](https://github.com/jie65535/gc-opencommand-plugin/releases)
+1. Download the `jar` from the Releases page
 2. Put it in the `grasscutter/plugins` folder
 3. Restart `grasscutter` server
 
@@ -52,7 +52,7 @@ Invoking `ping` the response data will contain the plugin version.
 
 ## Build
 
-1. `git clone https://github.com/jie65535/gc-opencommand-plugin`
+1. Clone this repository
 2. `cd gc-opencommand-plugin`
 3. `mkdir lib`
 4. `mv path/to/grasscutter-1.x.x-dev.jar ./lib`
@@ -69,7 +69,7 @@ Invoking `ping` the response data will contain the plugin version.
 1. Open `config.json` in the `opencommand-plugin` directory
 2. Modify the `sockethost` and `socketport` values to the address and port of the primary server
 3. Set the same value of `sockettoken` and the primary server
-4. Set the `socketDisplayName` value to your server name (See below for usage [Jump](https://github.com/jie65535/gc-opencommand-plugin/blob/master/README_en-US.md#get-mulit-server-list))
+4. Set the `socketDisplayName` value to your server name (See below for usage [Jump](#get-mulit-server-list))
 5. Restart the server to make the configuration effective
 
 ---

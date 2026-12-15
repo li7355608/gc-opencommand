@@ -13,14 +13,14 @@
 调用 `ping` 响应数据将包含插件版本号。
 
 ## 使用本插件的应用
-- [GrasscutterTools](https://github.com/jie65535/GrasscutterCommandGenerator) —— Windows 客户端工具
-- [JGrasscutterCommand](https://github.com/jie65535/JGrasscutterCommand) —— [Mirai](https://github.com/mamoe/mirai) 插件，在QQ里执行命令
-- [Yunzai-GrasscutterCommand](https://github.com/Zyy-boop/Yunzai-GrasscutterCommand) —— Yunzai-bot插件，在QQ里执行命令
+- GrasscutterTools —— Windows 客户端工具
+- JGrasscutterCommand —— Mirai 插件，在QQ里执行命令
+- Yunzai-GrasscutterCommand —— Yunzai-bot插件，在QQ里执行命令
 - 待补充
 
 ## 服务端安装
 
-1. 在 [Release](https://github.com/jie65535/gc-opencommand-plugin/releases) 下载 `jar`
+1. 在 Release 页面下载 `jar`
 2. 放入 `grasscutter/plugins` 文件夹
 3. 重启 `grasscutter` 即可生效
 
@@ -65,7 +65,7 @@
 1. 在 `opencommand-plugin` 目录下打开 `config.json`
 2. 修改 `socketHost` 和 `socketPort` 值为主服务器的地址和端口
 3. 设置 `socketToken` 和主服务器相同的值
-4. 设置 `socketDisplayName` 值为你的服务器名称 (用途请见[下方](https://github.com/jie65535/gc-opencommand-plugin#%E8%8E%B7%E5%8F%96%E5%A4%9A%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%88%97%E8%A1%A8))
+4. 设置 `socketDisplayName` 值为你的服务器名称 (用途请见[下方](#获取多服务器列表))
 5. 重新启动服务端即可生效配置
 
 ---

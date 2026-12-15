@@ -3,7 +3,7 @@ plugins {
     id 'idea'
 }
 
-group 'com.github.jie65535.opencommand'
+group 'com.opencommand.plugin'
 version '1.7.0'
 
 java {
