@@ -12,6 +12,26 @@
 
 调用 `ping` 响应数据将包含插件版本号。
 
+本仓库基于原版 `gc-opencommand-plugin` 二次开发，保持 `/opencommand/api` 接口、Socket 协议及 `config.json` 字段兼容，主要差异如下。
+
+## 与原版的主要差异
+
+### 服务端兼容性
+
+- 适配 AstaPS / Grasscutter `7.2.0` 路由接口：`OpenCommandHandler`、`OpenCommandOnlyHttpHandler` 的 `applyRoutes` 参数由 `Javalin` 调整为 `RoutesConfig`。
+- 编译目标升级为 Java 21，Gradle Wrapper 升级至 `9.9.3`。
+
+### 请求处理
+
+- `/opencommand/api` 增加空请求体和空 `action` 校验，非法请求返回 `400 Invalid request`。
+- 控制台命令执行改为通过 `finally` 清理 `consoleMessageHandler`，命令抛出异常时也会释放输出收集器，避免状态残留。
+
+### 构建与打包
+
+- 服务端依赖改为 `compileOnly`，不再将服务端类打入插件 jar。
+- 支持通过 `-PgrasscutterJar=...`、`gradle.properties` 中的 `grasscutterJar`，或项目目录内自动扫描 `grasscutter*.jar` 定位服务端 jar；找不到时构建直接给出明确错误。
+- jar 任务保持输出名 `opencommand-<version>.jar`，输出目录为项目根目录。
+
 ## 使用本插件的应用
 - GrasscutterTools —— Windows 客户端工具
 - JGrasscutterCommand —— Mirai 插件，在QQ里执行命令
@@ -49,10 +69,12 @@
 
 ## 插件构建说明
 
+环境要求：JDK 21。
+
 1. 克隆仓库
-2. 在目录下新建 `lib` 目录
-3. 将 `grasscutter.jar` 放入 `lib` 目录
-4. 执行 `gradle build`
+2. 将服务端 jar（例如 `grasscutter-7.2.0.jar`）放到项目目录内，或在 `gradle.properties` 中配置 `grasscutterJar`，或构建时通过 `-PgrasscutterJar=...` 指定
+3. 执行 `.\gradlew.bat jar`（Linux/macOS 使用 `./gradlew jar`）
+4. 构建产物为项目根目录下的 `opencommand-<version>.jar`
 
 ## 多服务器
 ### 主服务器 (Dispatch)

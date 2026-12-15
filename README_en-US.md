@@ -12,6 +12,26 @@ Since `1.7.0`, multiple commands can be separated by `|` or newline, for example
 
 Invoking `ping` the response data will contain the plugin version.
 
+This repository is a fork of the original `gc-opencommand-plugin`. It keeps the `/opencommand/api` endpoints, Socket protocol, and `config.json` fields compatible. The main differences are listed below.
+
+## Differences from the original
+
+### Server compatibility
+
+- Adapted to AstaPS / Grasscutter `7.2.0` routing API: `applyRoutes` in `OpenCommandHandler` and `OpenCommandOnlyHttpHandler` now takes `RoutesConfig` instead of `Javalin`.
+- Compilation target upgraded to Java 21, and Gradle Wrapper upgraded to `9.9.3`.
+
+### Request handling
+
+- `/opencommand/api` now validates null request bodies and null `action`, returning `400 Invalid request` for invalid requests.
+- Console command execution now clears `consoleMessageHandler` in a `finally` block, so the result collector is released even when a command throws an exception.
+
+### Build and packaging
+
+- The server dependency is now `compileOnly`, so server classes are no longer bundled into the plugin jar.
+- The server jar can be located via `-PgrasscutterJar=...`, `grasscutterJar` in `gradle.properties`, or auto-scanning for `grasscutter*.jar` inside the project; a clear error is raised if it is missing.
+- The jar task still produces `opencommand-<version>.jar` in the project root.
+
 ## Applications using this plug-in
 - GrasscutterTools —— Windows Client Tools
 - JGrasscutterCommand —— Mirai Plugin, run commands in QQ
@@ -52,11 +72,12 @@ Invoking `ping` the response data will contain the plugin version.
 
 ## Build
 
+Requirements: JDK 21.
+
 1. Clone this repository
-2. `cd gc-opencommand-plugin`
-3. `mkdir lib`
-4. `mv path/to/grasscutter-1.x.x-dev.jar ./lib`
-5. `gradle build`
+2. Put the server jar (for example `grasscutter-7.2.0.jar`) inside the project directory, configure `grasscutterJar` in `gradle.properties`, or pass `-PgrasscutterJar=...` when building
+3. Run `.\gradlew.bat jar` (or `./gradlew jar` on Linux/macOS)
+4. The output jar is `opencommand-<version>.jar` in the project root
 
 ## Multi server
 ### Master server (Dispatch)
